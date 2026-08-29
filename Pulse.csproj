@@ -8,6 +8,20 @@
     <UserSecretsId>pulse-secrets-0001</UserSecretsId>
   </PropertyGroup>
 
+  <!--
+    The SDK-style project globs all *.cs files under this directory by default.
+    Without this exclusion, the Tests/ folder (which has its own test projects
+    with their own Xunit references) gets compiled into THIS project too,
+    causing CS0246 errors for Xunit/Fact/Theory since this project never
+    references the Xunit packages.
+  -->
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <Content Remove="Tests\**" />
+    <None Remove="Tests\**" />
+    <EmbeddedResource Remove="Tests\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.0" />

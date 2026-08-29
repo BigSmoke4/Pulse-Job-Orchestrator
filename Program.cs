@@ -102,7 +102,29 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<PulseDbContext>();
-    db.Database.Migrate();
+
+    // The committed Migrations/InitialCreate migration was generated against
+    // the SQLite provider (column types "TEXT"/"INTEGER"), so it only applies
+    // cleanly when Pulse:UseSqlServer=false. Calling Migrate() against a
+    // different provider than the one a migration set was authored for makes
+    // EF Core see the live model as "changed" (different column-type
+    // annotations) and throw PendingModelChangesWarning, even though nothing
+    // in the C# model actually changed.
+    //
+    // - SQLite (dev/default): use EnsureCreated, same as the integration
+    //   tests already do for this provider - no migration history needed
+    //   for a disposable local/dev database.
+    // - SQL Server (Pulse:UseSqlServer=true): use the real migration set.
+    //   NOTE: if you haven't already, generate a SQL Server-specific
+    //   migration before relying on this path:
+    //     dotnet ef migrations add InitialCreateSqlServer
+    //   run with Pulse:UseSqlServer=true (and a reachable SQL Server) so the
+    //   generated column types match what will run in production.
+    if (useSqlServer)
+        db.Database.Migrate();
+    else
+        db.Database.EnsureCreated();
+
     await DbSeeder.SeedAsync(scope.ServiceProvider);
 }
 
