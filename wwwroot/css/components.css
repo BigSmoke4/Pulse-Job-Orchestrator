@@ -1,0 +1,81 @@
+/* Sidebar / navigation, forms, and other shared UI chrome. */
+
+.sidebar {
+  background: linear-gradient(180deg, #202226, #17181b);
+  border-right: 1px solid rgba(0,0,0,0.6);
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.03);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 12px;
+}
+.sidebar .brand .pulse-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 8px 3px var(--green-glow);
+  animation: pulse-beat 2.2s ease-in-out infinite;
+}
+@keyframes pulse-beat { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.sidebar .brand span { font-size: 13px; letter-spacing: 2px; font-weight: 700; }
+
+.nav-group { padding: 0 12px; margin-bottom: 18px; }
+.nav-group .nav-label { font-size: 10px; letter-spacing: 1.5px; color: var(--text-faint); padding: 6px 10px; text-transform: uppercase; }
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-control);
+  color: var(--text-dim); font-size: 13px; margin-bottom: 2px;
+}
+.nav-link:hover { background: rgba(255,255,255,0.04); text-decoration: none; color: var(--text-bright); }
+.nav-link.active {
+  background: linear-gradient(180deg, rgba(77,168,255,0.16), rgba(77,168,255,0.05));
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px rgba(77,168,255,0.25);
+}
+
+.form-field { margin-bottom: 16px; }
+.form-field label {
+  display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 6px;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%; padding: 10px 12px;
+  background: linear-gradient(180deg, #101113, #1a1c1f);
+  border: 1px solid rgba(0,0,0,0.6);
+  border-radius: var(--radius-control);
+  color: var(--text-bright);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: 2px solid var(--blue); outline-offset: 1px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stack-gap-16 { display: flex; flex-direction: column; gap: 16px; }
+.stack-gap-20 { display: flex; flex-direction: column; gap: 20px; }
+
+.card-title { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; margin: 0 0 4px; color: var(--text-bright); }
+.card-subtitle { font-size: 11px; color: var(--text-faint); margin: 0 0 14px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  position: relative; padding: 0 0 16px 22px; border-left: 1px solid rgba(255,255,255,0.08);
+  font-size: 12.5px; color: var(--text-dim);
+}
+.timeline li::before {
+  content: ''; position: absolute; left: -5px; top: 2px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--blue); box-shadow: 0 0 5px 2px var(--blue-glow);
+}
+.timeline li .ts { color: var(--text-faint); font-family: var(--font-mono); font-size: 11px; margin-right: 8px; }
+.timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }

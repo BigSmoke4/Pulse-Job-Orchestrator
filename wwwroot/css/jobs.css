@@ -1,0 +1,5 @@
+.job-filters { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; }
+.job-detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.attribute-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.attribute-list dt { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 3px; }
+.attribute-list dd { margin: 0; font-family: var(--font-mono); font-size: 14px; color: var(--text-bright); }

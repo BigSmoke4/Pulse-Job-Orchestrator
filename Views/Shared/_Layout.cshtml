@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Pulse Control System</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/skeuomorphic.css" />
+    <link rel="stylesheet" href="~/css/components.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="~/css/jobs.css" />
+    <link rel="stylesheet" href="~/css/responsive.css" />
+</head>
+<body>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Primary navigation">
+            <div class="brand"><span class="pulse-dot" aria-hidden="true"></span><span>PULSE</span></div>
+            <nav class="nav-group">
+                <div class="nav-label">Control</div>
+                <a class="nav-link" href="/Dashboard">Dashboard</a>
+                <a class="nav-link" href="/Jobs">Jobs</a>
+                <a class="nav-link" href="/Queues">Queues</a>
+                <a class="nav-link" href="/Workers">Workers</a>
+                <a class="nav-link" href="/Scheduler">Scheduler</a>
+                <a class="nav-link" href="/Monitoring">Monitoring</a>
+            </nav>
+            <nav class="nav-group">
+                <div class="nav-label">System</div>
+                <a class="nav-link" href="/Jobs/DeadLetter">Dead Letters</a>
+                <a class="nav-link" href="/Monitoring/Simulation">Simulation Center</a>
+                <a class="nav-link" href="/swagger">API Reference</a>
+            </nav>
+        </aside>
+        <main class="app-main">
+            <div class="top-bar">
+                <h1>PULSE CONTROL SYSTEM</h1>
+                <div class="control-group">
+                    <span class="user-chip">@User.Identity?.Name</span>
+                    <form method="post" action="/Account/Logout">
+                        @Html.AntiForgeryToken()
+                        <button class="physical-button physical-button--small" type="submit">Logout</button>
+                    </form>
+                </div>
+            </div>
+            @RenderBody()
+        </main>
+    </div>
+}
+else
+{
+    @RenderBody()
+}
+<script src="~/js/components.js"></script>
+<script src="~/js/site.js"></script>
+@RenderSection("Scripts", required: false)
+</body>
+</html>

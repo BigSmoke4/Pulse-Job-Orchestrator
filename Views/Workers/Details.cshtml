@@ -1,0 +1,20 @@
+@model Worker
+@{ ViewData["Title"] = Model.Name; }
+<div class="panel" style="max-width:520px;">
+    <div class="section-header">@Model.Name</div>
+    <div class="status-led @(Model.State == WorkerState.Offline ? "offline" : "online")" style="margin-bottom:14px;">
+        <span class="dot"></span><span>@Model.State</span>
+    </div>
+    <dl class="attribute-list">
+        <div><dt>Jobs Processed</dt><dd>@Model.JobsProcessed</dd></div>
+        <div><dt>Started</dt><dd>@Model.StartedAtUtc.ToString("g")</dd></div>
+        <div><dt>Last Heartbeat</dt><dd>@(Model.LastHeartbeatUtc?.ToString("g") ?? "—")</dd></div>
+    </dl>
+    <div class="section-header" style="margin-top:20px;">Recent Heartbeats</div>
+    <ul class="timeline">
+        @foreach (var hb in Model.Heartbeats.OrderByDescending(h => h.TimestampUtc).Take(10))
+        {
+            <li><span class="ts">@hb.TimestampUtc.ToString("HH:mm:ss")</span>CPU @hb.CpuPercent% / MEM @hb.MemoryPercent%</li>
+        }
+    </ul>
+</div>

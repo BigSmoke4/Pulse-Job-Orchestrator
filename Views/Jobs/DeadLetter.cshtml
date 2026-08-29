@@ -1,0 +1,27 @@
+@model List<Job>
+@{ ViewData["Title"] = "Dead Letter Queue"; }
+<div class="panel">
+    <div class="section-header">Dead Letter Queue</div>
+    <table class="industrial-table">
+        <thead><tr><th>Job ID</th><th>Type</th><th>Attempts</th><th>Last Worker</th><th>Failure Reason</th><th>Timestamp</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td>#@job.Id</td>
+                <td>@job.Type</td>
+                <td>@job.AttemptCount / @job.MaxAttempts</td>
+                <td>@job.WorkerId</td>
+                <td>@job.LastError</td>
+                <td>@job.FinishedAtUtc?.ToString("HH:mm:ss")</td>
+                <td class="control-group">
+                    <form method="post" action="/Jobs/Retry/@job.Id">@Html.AntiForgeryToken()<button class="physical-button physical-button--small physical-button--amber" type="submit">RETRY</button></form>
+                    <a class="physical-button physical-button--small" href="/Jobs/Details/@job.Id">INSPECT</a>
+                    <form method="post" action="/Jobs/DeleteDeadLetter/@job.Id" data-confirm="Delete this dead-lettered job?">@Html.AntiForgeryToken()<button class="physical-button physical-button--small physical-button--danger" type="submit">DELETE</button></form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+@section Scripts { <script src="~/js/jobs.js"></script> }

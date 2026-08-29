@@ -1,0 +1,36 @@
+@using Pulse.Modules.Monitoring.Domain
+@model List<AuditLogEntry>
+@using Pulse.Modules.Monitoring.Application
+@{
+    ViewData["Title"] = "Monitoring";
+    var m = (SystemMetrics)ViewBag.Metrics;
+    var health = (List<ServiceHealth>)ViewBag.Health;
+}
+
+<div class="grid-4" style="margin-bottom:20px;">
+    <div class="digital-display"><div class="label">Jobs/Min</div><div class="value">@Math.Round(m.JobsPerMinute)</div><div class="unit">RATE</div></div>
+    <div class="digital-display red"><div class="label">Dead Lettered</div><div class="value">@m.DeadLetteredJobs</div><div class="unit">JOBS</div></div>
+    <div class="digital-display amber"><div class="label">Retrying</div><div class="value">@m.RetryingJobs</div><div class="unit">JOBS</div></div>
+    <div class="digital-display blue"><div class="label">Workers</div><div class="value">@m.ActiveWorkers</div><div class="unit">ONLINE</div></div>
+</div>
+
+<div class="grid-2">
+    <div class="panel">
+        <div class="section-header">System Health</div>
+        <div class="health-list">
+            @foreach (var h in health)
+            {
+                <div class="status-led @(h.Online ? "online" : "offline")"><span class="dot"></span><span>@h.Name</span></div>
+            }
+        </div>
+    </div>
+    <div class="panel">
+        <div class="section-header">Audit Log</div>
+        <ul class="timeline">
+            @foreach (var entry in Model)
+            {
+                <li><span class="ts">@entry.TimestampUtc.ToString("HH:mm:ss")</span>@entry.Actor — @entry.Action</li>
+            }
+        </ul>
+    </div>
+</div>

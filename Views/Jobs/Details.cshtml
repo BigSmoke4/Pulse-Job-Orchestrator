@@ -1,0 +1,51 @@
+@model Job
+@{ ViewData["Title"] = $"Job #{Model.Id}"; }
+
+<div class="job-detail-grid">
+    <div class="panel">
+        <div class="section-header">JOB #@Model.Id</div>
+        <dl class="attribute-list">
+            <div><dt>Type</dt><dd>@Model.Type</dd></div>
+            <div><dt>Status</dt><dd><span class="badge badge--@Model.Status.ToString().ToLower()">@Model.Status</span></dd></div>
+            <div><dt>Priority</dt><dd>@Model.Priority</dd></div>
+            <div><dt>Queue</dt><dd>@Model.QueueName</dd></div>
+            <div><dt>Created</dt><dd>@Model.CreatedAtUtc.ToString("HH:mm:ss")</dd></div>
+            <div><dt>Started</dt><dd>@(Model.StartedAtUtc?.ToString("HH:mm:ss") ?? "—")</dd></div>
+            <div><dt>Finished</dt><dd>@(Model.FinishedAtUtc?.ToString("HH:mm:ss") ?? "—")</dd></div>
+            <div><dt>Attempts</dt><dd>@Model.AttemptCount / @Model.MaxAttempts</dd></div>
+            <div><dt>Worker</dt><dd>@(Model.WorkerId ?? "—")</dd></div>
+            <div><dt>Idempotency Key</dt><dd>@(Model.IdempotencyKey ?? "—")</dd></div>
+        </dl>
+
+        @if (!string.IsNullOrEmpty(Model.LastError))
+        {
+            <div class="error-panel" style="margin-top:16px;"><strong>ERROR:</strong>&nbsp;@Model.LastError</div>
+        }
+
+        <div class="control-group" style="margin-top:20px;">
+            @if (Model.Status is JobStatus.Failed or JobStatus.DeadLettered or JobStatus.Cancelled)
+            {
+                <form method="post" action="/Jobs/Retry/@Model.Id">@Html.AntiForgeryToken()<button class="physical-button physical-button--amber" type="submit">[ RETRY ]</button></form>
+            }
+            @if (Model.Status is JobStatus.Pending or JobStatus.Queued or JobStatus.Processing or JobStatus.Retrying)
+            {
+                <form method="post" action="/Jobs/Cancel/@Model.Id" data-confirm="Cancel this job?">@Html.AntiForgeryToken()<button class="physical-button physical-button--danger" type="submit">[ CANCEL ]</button></form>
+            }
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-header">Execution Timeline</div>
+        <ul class="timeline">
+            <li><span class="ts">@Model.CreatedAtUtc.ToString("HH:mm:ss")</span>Job created</li>
+            @foreach (var attempt in Model.Attempts.OrderBy(a => a.AttemptNumber))
+            {
+                <li>
+                    <span class="ts">@attempt.StartedAtUtc.ToString("HH:mm:ss")</span>
+                    Attempt @attempt.AttemptNumber on @attempt.WorkerId —
+                    @(attempt.Succeeded ? "SUCCEEDED" : attempt.FinishedAtUtc.HasValue ? "FAILED: " + attempt.Error : "IN PROGRESS")
+                </li>
+            }
+        </ul>
+    </div>
+</div>

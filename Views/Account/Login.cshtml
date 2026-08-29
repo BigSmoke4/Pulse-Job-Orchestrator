@@ -1,0 +1,36 @@
+@{ ViewData["Title"] = "Login"; Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Pulse - Sign In</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/skeuomorphic.css" />
+    <link rel="stylesheet" href="~/css/components.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <div class="panel metal-panel" style="width:360px;">
+        <div class="section-header" style="text-align:center;letter-spacing:3px;">PULSE ACCESS CONTROL</div>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="error-panel" style="margin-bottom:14px;">Invalid credentials.</div>
+        }
+        <form method="post" asp-action="Login" asp-controller="Account">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div class="form-field">
+                <label for="email">Operator Email</label>
+                <input id="email" name="email" type="email" required autofocus />
+            </div>
+            <div class="form-field">
+                <label for="password">Access Code</label>
+                <input id="password" name="password" type="password" required />
+            </div>
+            <button class="physical-button physical-button--success" type="submit" style="width:100%;">[ AUTHENTICATE ]</button>
+        </form>
+        <p style="font-size:11px;color:var(--text-faint);margin-top:16px;text-align:center;">
+            Default seed account: admin@pulse.local / ChangeMe123!
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+@{ ViewData["Title"] = "Simulation Center"; }
+@if (TempData["SimulationMessage"] is string msg)
+{
+    <div class="success-panel" style="margin-bottom:16px;">@msg</div>
+}
+<div class="panel" style="max-width:480px;">
+    <div class="section-header">Incident Simulation</div>
+    <div class="stack-gap-16">
+        @foreach (var scenario in new[] { "Simulate Database Failure", "Simulate Redis Failure", "Simulate Slow Worker", "Simulate Queue Overload", "Simulate Job Failure", "Simulate Worker Crash" })
+        {
+            <form method="post" action="/Monitoring/RunSimulation">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="scenario" value="@scenario" />
+                <button class="physical-button physical-button--danger" style="width:100%;" type="submit">[ @scenario.ToUpper() ]</button>
+            </form>
+        }
+    </div>
+</div>

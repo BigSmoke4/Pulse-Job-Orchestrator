@@ -1,0 +1,85 @@
+@using Pulse.Modules.Monitoring.Application
+@{
+    ViewData["Title"] = "Dashboard";
+    var m = (SystemMetrics)ViewBag.Metrics;
+    var health = (List<ServiceHealth>)ViewBag.Health;
+}
+
+<div class="metric-strip">
+    <div class="digital-display blue">
+        <div class="label">Total Jobs</div>
+        <div class="value" data-metric="totalJobs">@m.TotalJobs</div>
+        <div class="unit">SUBMITTED</div>
+    </div>
+    <div class="digital-display">
+        <div class="label">Completed</div>
+        <div class="value" data-metric="completedJobs">@m.CompletedJobs</div>
+        <div class="unit">SUCCESS</div>
+    </div>
+    <div class="digital-display red">
+        <div class="label">Failed</div>
+        <div class="value" data-metric="failedJobs">@m.FailedJobs</div>
+        <div class="unit">ERRORS</div>
+    </div>
+    <div class="digital-display amber">
+        <div class="label">Queue Depth</div>
+        <div class="value" data-metric="queueDepth">@m.TotalQueueDepth</div>
+        <div class="unit">PENDING</div>
+    </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px;">
+    <div class="panel throughput-panel">
+        <div class="section-header">Throughput Monitor</div>
+        <div class="digital-display" style="max-width:220px;margin:0 auto 16px;">
+            <div class="label">Job Throughput</div>
+            <div class="value" data-metric="jobsPerMinute">@Math.Round(m.JobsPerMinute)</div>
+            <div class="unit">JOB / MIN</div>
+        </div>
+        <div class="grid-2">
+            <div class="digital-display blue" style="padding:10px;">
+                <div class="label">Avg Exec</div>
+                <div class="value" style="font-size:20px;" data-metric="avgExecutionMs">@Math.Round(m.AverageExecutionMs)</div>
+                <div class="unit">MS</div>
+            </div>
+            <div class="digital-display blue" style="padding:10px;">
+                <div class="label">P95 Exec</div>
+                <div class="value" style="font-size:20px;" data-metric="p95ExecutionMs">@Math.Round(m.P95ExecutionMs)</div>
+                <div class="unit">MS</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-header">System Health</div>
+        <div class="health-list">
+            @foreach (var h in health)
+            {
+                <div class="status-led @(h.Online ? "online" : "offline")" data-health="@h.Name">
+                    <span class="dot"></span>
+                    <span>@h.Name</span>
+                    <span class="label-text" style="margin-left:auto;">@(h.Online ? "ONLINE" : "OFFLINE")</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="grid-3">
+    <div class="panel gauge">
+        <div class="dial" data-gauge data-value="42"><span class="readout">42%</span></div>
+        <div class="caption">CPU</div>
+    </div>
+    <div class="panel gauge">
+        <div class="dial" data-gauge data-value="61"><span class="readout">61%</span></div>
+        <div class="caption">Memory</div>
+    </div>
+    <div class="panel gauge">
+        <div class="dial" data-gauge data-value="@(Math.Min(100, m.TotalQueueDepth))"><span class="readout" data-metric="queueDepth">@m.TotalQueueDepth</span></div>
+        <div class="caption">Queue Load</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js"></script>
+}

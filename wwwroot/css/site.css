@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Pulse Control System - base tokens
+   Every other stylesheet builds on the CSS variables defined here so the
+   whole app can be re-themed (or re-skinned per-tenant) from one place.
+   ========================================================================== */
+:root {
+  --graphite-900: #17181b;
+  --graphite-800: #1f2124;
+  --graphite-700: #2a2d31;
+  --graphite-600: #34383d;
+  --steel-500: #4a4f56;
+  --steel-400: #5f656d;
+  --brushed-300: #8b9198;
+
+  --amber: #ffb400;
+  --amber-glow: rgba(255, 180, 0, 0.55);
+  --green: #37d67a;
+  --green-glow: rgba(55, 214, 122, 0.55);
+  --red: #ff4d4f;
+  --red-glow: rgba(255, 77, 79, 0.55);
+  --blue: #4da8ff;
+  --blue-glow: rgba(77, 168, 255, 0.5);
+
+  --text-bright: #eef1f4;
+  --text-dim: #a3a9b0;
+  --text-faint: #6b7178;
+
+  --bevel-light: rgba(255, 255, 255, 0.08);
+  --bevel-dark: rgba(0, 0, 0, 0.6);
+
+  --font-display: 'Segoe UI', 'Oxanium', 'Arial Narrow', sans-serif;
+  --font-mono: 'Consolas', 'Roboto Mono', monospace;
+
+  --radius-panel: 10px;
+  --radius-control: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% -10%, #24262b 0%, transparent 45%),
+    linear-gradient(180deg, var(--graphite-900) 0%, #101113 100%);
+  color: var(--text-bright);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--graphite-900); }
+::-webkit-scrollbar-thumb { background: var(--steel-500); border-radius: 6px; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.app-main {
+  padding: 24px 28px 48px;
+  overflow-x: hidden;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  background: linear-gradient(180deg, var(--graphite-700), var(--graphite-800));
+  border: 1px solid var(--bevel-light);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 1px 0 var(--bevel-light), 0 6px 14px rgba(0,0,0,0.45);
+}
+
+.top-bar h1 {
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-bright);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+}
+
+.top-bar .user-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.focus-visible-ring:focus-visible,
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap;
+}

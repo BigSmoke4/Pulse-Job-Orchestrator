@@ -1,0 +1,49 @@
+@model List<ScheduledJob>
+@{ ViewData["Title"] = "Scheduler"; }
+
+<div class="panel" style="margin-bottom:16px;">
+    <div class="section-header">Create Scheduled Job</div>
+    <form method="post" action="/Scheduler/Create" class="grid-3">
+        @Html.AntiForgeryToken()
+        <div class="form-field"><label>Name</label><input name="name" required /></div>
+        <div class="form-field"><label>Job Type</label>
+            <select name="jobType">
+                <option>DatabaseBackup</option>
+                <option>ReportGeneration</option>
+                <option>SendEmail</option>
+            </select>
+        </div>
+        <div class="form-field"><label>Schedule</label>
+            <select name="scheduleType" id="scheduleType">
+                <option value="Once">Run Once</option>
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Cron">Custom Cron</option>
+            </select>
+        </div>
+        <div class="form-field"><label>Run At (UTC)</label><input type="datetime-local" name="runAtUtc" /></div>
+        <div class="form-field"><label>Cron Expression</label><input name="cronExpression" placeholder="0 2 * * *" /></div>
+        <div class="form-field" style="align-self:end;"><button class="physical-button physical-button--success" type="submit">[ SCHEDULE ]</button></div>
+    </form>
+</div>
+
+<div class="panel">
+    <table class="industrial-table">
+        <thead><tr><th>Name</th><th>Job Type</th><th>Schedule</th><th>Next Run</th><th>Last Run</th><th>Enabled</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.JobType</td>
+                <td>@s.ScheduleType</td>
+                <td>@(s.NextRunAtUtc?.ToString("g") ?? "—")</td>
+                <td>@(s.LastRunAtUtc?.ToString("g") ?? "never")</td>
+                <td><span class="badge @(s.Enabled ? "badge--completed" : "badge--cancelled")">@(s.Enabled ? "ON" : "OFF")</span></td>
+                <td><form method="post" action="/Scheduler/Toggle/@s.Id">@Html.AntiForgeryToken()<button class="physical-button physical-button--small" type="submit">TOGGLE</button></form></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

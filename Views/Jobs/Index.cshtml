@@ -1,0 +1,53 @@
+@model List<Job>
+@{ ViewData["Title"] = "Jobs"; }
+
+<div class="job-filters">
+    <form method="get" class="control-group">
+        <div class="form-field" style="margin:0;">
+            <label for="status">Status</label>
+            <select id="status" name="status" data-autosubmit>
+                <option value="">All</option>
+                @foreach (var s in Enum.GetValues<JobStatus>())
+                {
+                    if (ViewBag.Status?.ToString() == s.ToString())
+                    {
+                        <option value="@s" selected>@s</option>
+                    }
+                    else
+                    {
+                        <option value="@s">@s</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="form-field" style="margin:0;">
+            <label for="queue">Queue</label>
+            <input id="queue" name="queue" value="@ViewBag.Queue" data-autosubmit />
+        </div>
+        <button class="physical-button" type="submit">[ FILTER ]</button>
+    </form>
+    <a class="physical-button physical-button--success" href="/Jobs/Create" style="margin-left:auto;">[ + NEW JOB ]</a>
+</div>
+
+<div class="panel">
+    <table class="industrial-table">
+        <thead>
+            <tr><th>ID</th><th>Type</th><th>Queue</th><th>Priority</th><th>Status</th><th>Attempts</th><th>Created</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td><a href="/Jobs/Details/@job.Id">#@job.Id</a></td>
+                <td>@job.Type</td>
+                <td>@job.QueueName</td>
+                <td>@job.Priority</td>
+                <td><span class="badge badge--@job.Status.ToString().ToLower()">@job.Status</span></td>
+                <td>@job.AttemptCount / @job.MaxAttempts</td>
+                <td>@job.CreatedAtUtc.ToString("HH:mm:ss")</td>
+                <td><a href="/Jobs/Details/@job.Id">Inspect</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

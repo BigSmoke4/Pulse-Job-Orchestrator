@@ -1,0 +1,20 @@
+@model List<Worker>
+@{ ViewData["Title"] = "Workers"; }
+<div class="grid-3">
+    @foreach (var w in Model)
+    {
+        <div class="panel" data-worker-id="@w.Id">
+            <div class="card-title">@w.Name</div>
+            <div class="status-led @(w.State == WorkerState.Offline ? "offline" : w.State == WorkerState.Busy ? "warning" : "online")" style="margin-bottom:10px;">
+                <span class="dot"></span><span data-worker-state>@w.State</span>
+            </div>
+            <dl class="attribute-list">
+                <div><dt>Jobs Processed</dt><dd>@w.JobsProcessed</dd></div>
+                <div><dt>Uptime</dt><dd>@((DateTime.UtcNow - w.StartedAtUtc).ToString(@"d\d\ hh\h"))</dd></div>
+                <div><dt>Last Heartbeat</dt><dd>@(w.LastHeartbeatUtc?.ToString("HH:mm:ss") ?? "—")</dd></div>
+            </dl>
+            <a class="physical-button physical-button--small" style="margin-top:10px;" href="/Workers/Details/@w.Id">[ INSPECT ]</a>
+        </div>
+    }
+</div>
+@section Scripts { <script src="~/js/workers.js"></script> }

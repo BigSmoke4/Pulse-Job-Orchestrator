@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Skeuomorphic component library: panels, buttons, switches, LEDs, screws.
+   ========================================================================== */
+
+.panel {
+  background: linear-gradient(180deg, var(--graphite-700) 0%, var(--graphite-800) 100%);
+  border-radius: var(--radius-panel);
+  border: 1px solid rgba(0,0,0,0.5);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-light),
+    inset 0 -1px 0 var(--bevel-dark),
+    0 8px 18px rgba(0,0,0,0.4);
+  padding: 18px 20px;
+  position: relative;
+}
+
+.metal-panel {
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #3b3f45, #23262a);
+  border: 1px solid rgba(0,0,0,0.55);
+  box-shadow: inset 0 1px 0 var(--bevel-light), inset 0 -2px 4px var(--bevel-dark), 0 6px 14px rgba(0,0,0,0.4);
+  border-radius: var(--radius-panel);
+  padding: 18px 20px;
+}
+
+.inset-panel {
+  background: linear-gradient(180deg, #101113, #1a1c1f);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.75), inset 0 -1px 0 var(--bevel-light);
+  border: 1px solid rgba(0,0,0,0.6);
+  padding: 12px 14px;
+}
+
+.section-header {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* --- Screws / rivets, used to decorate panel corners --- */
+.screw, .rivet {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #cfd3d8, #6b6f75 55%, #2c2e31 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.7), inset 0 0 1px rgba(255,255,255,0.4);
+}
+.screw::after {
+  content: '';
+  position: absolute; top: 50%; left: 15%;
+  width: 70%; height: 1px;
+  background: rgba(0,0,0,0.6);
+  transform: rotate(35deg);
+}
+.panel .screw:nth-of-type(1), .metal-panel .screw:nth-of-type(1) { top: 8px; left: 8px; }
+.corner-screws .screw:nth-child(1) { top: 8px; left: 8px; }
+.corner-screws .screw:nth-child(2) { top: 8px; right: 8px; }
+.corner-screws .screw:nth-child(3) { bottom: 8px; left: 8px; }
+.corner-screws .screw:nth-child(4) { bottom: 8px; right: 8px; }
+
+/* --- Physical buttons --- */
+.physical-button {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  padding: 10px 18px;
+  border: 1px solid rgba(0,0,0,0.6);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  background: linear-gradient(180deg, #494e55 0%, #34383d 55%, #2b2e32 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -2px 3px rgba(0,0,0,0.5),
+    0 3px 6px rgba(0,0,0,0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.physical-button:hover { filter: brightness(1.08); }
+.physical-button:active,
+.physical-button.is-pressed {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.65), inset 0 -1px 0 rgba(255,255,255,0.06);
+}
+.physical-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.physical-button--danger { background: linear-gradient(180deg, #7a3130, #4a1a1a); }
+.physical-button--success { background: linear-gradient(180deg, #1f6b46, #123f29); }
+.physical-button--amber { background: linear-gradient(180deg, #8a5f00, #573c00); color: #1a1200; }
+.physical-button--small { padding: 6px 12px; font-size: 10px; }
+
+/* --- Toggle switches --- */
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.toggle-switch .track {
+  position: relative;
+  width: 52px; height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0e0f11, #1c1e21);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+  border: 1px solid rgba(0,0,0,0.6);
+  cursor: pointer;
+}
+.toggle-switch .knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f5f6, #9aa0a6 60%, #565b60);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.6);
+  transition: left 0.15s ease, background 0.15s ease;
+}
+.toggle-switch.on .track { background: linear-gradient(180deg, #123f29, #0c2a1c); }
+.toggle-switch.on .knob { left: 30px; background: radial-gradient(circle at 35% 30%, #e6ffef, var(--green) 60%, #1c7b48); }
+
+/* --- Status LEDs --- */
+.status-led {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+}
+.status-led .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #3a3d41;
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.8);
+}
+.status-led.online .dot { background: var(--green); box-shadow: 0 0 6px 2px var(--green-glow), inset 0 0 2px rgba(0,0,0,0.4); }
+.status-led.warning .dot { background: var(--amber); box-shadow: 0 0 6px 2px var(--amber-glow); }
+.status-led.offline .dot { background: var(--red); box-shadow: 0 0 6px 2px var(--red-glow); }
+.status-led.info .dot { background: var(--blue); box-shadow: 0 0 6px 2px var(--blue-glow); }
+
+/* --- Digital / inset displays --- */
+.digital-display {
+  background: linear-gradient(180deg, #08130c, #041008);
+  border: 1px solid rgba(0,0,0,0.7);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+  padding: 14px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.digital-display .label {
+  font-size: 10px; letter-spacing: 2px; color: #4fae7c; text-transform: uppercase; opacity: 0.8;
+}
+.digital-display .value {
+  font-size: 30px; font-weight: 700; color: #6dffb0;
+  text-shadow: 0 0 8px rgba(109,255,176,0.55);
+  margin: 4px 0 2px;
+}
+.digital-display .unit { font-size: 10px; color: #4fae7c; letter-spacing: 1.5px; }
+.digital-display.amber .value { color: var(--amber); text-shadow: 0 0 8px var(--amber-glow); }
+.digital-display.amber .label, .digital-display.amber .unit { color: #b98a2c; }
+.digital-display.red .value { color: var(--red); text-shadow: 0 0 8px var(--red-glow); }
+.digital-display.red .label, .digital-display.red .unit { color: #b96060; }
+.digital-display.blue .value { color: var(--blue); text-shadow: 0 0 8px var(--blue-glow); }
+.digital-display.blue .label, .digital-display.blue .unit { color: #5f8fb9; }
+
+/* --- Gauges (radial) --- */
+.gauge { text-align: center; }
+.gauge .dial {
+  width: 120px; height: 120px; margin: 0 auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a3e44, #1a1c1e 70%);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.8), 0 3px 8px rgba(0,0,0,0.4);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.gauge .dial svg { position: absolute; top: 0; left: 0; }
+.gauge .dial .readout {
+  position: relative; z-index: 2;
+  font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text-bright);
+}
+.gauge .caption { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
+
+/* --- Warning / error / success panels --- */
+.warning-panel, .error-panel, .success-panel {
+  border-radius: var(--radius-control);
+  padding: 12px 16px;
+  font-size: 13px;
+  border: 1px solid;
+  display: flex; align-items: center; gap: 10px;
+}
+.warning-panel { background: rgba(255,180,0,0.08); border-color: rgba(255,180,0,0.4); color: #ffcf66; }
+.error-panel { background: rgba(255,77,79,0.08); border-color: rgba(255,77,79,0.4); color: #ff9496; }
+.success-panel { background: rgba(55,214,122,0.08); border-color: rgba(55,214,122,0.4); color: #86eeb2; }
+
+/* --- Industrial table --- */
+.industrial-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.industrial-table thead th {
+  text-align: left; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-faint); padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.industrial-table tbody td {
+  padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-bright);
+}
+.industrial-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+.control-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.badge {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
+}
+.badge--completed { background: rgba(55,214,122,0.15); color: var(--green); }
+.badge--failed, .badge--deadlettered { background: rgba(255,77,79,0.15); color: var(--red); }
+.badge--pending, .badge--queued { background: rgba(77,168,255,0.15); color: var(--blue); }
+.badge--processing, .badge--retrying { background: rgba(255,180,0,0.15); color: var(--amber); }
+.badge--cancelled { background: rgba(139,145,152,0.15); color: var(--brushed-300); }

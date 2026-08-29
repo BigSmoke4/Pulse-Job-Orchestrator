@@ -1,0 +1,43 @@
+@{ ViewData["Title"] = "New Job"; }
+<div class="panel" style="max-width:520px;">
+    <div class="section-header">Submit New Job</div>
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-field">
+            <label for="type">Job Type</label>
+            <select id="type" name="type">
+                <option>SendEmail</option>
+                <option>GenerateInvoice</option>
+                <option>ProcessOrder</option>
+                <option>DatabaseBackup</option>
+                <option>ReportGeneration</option>
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="queueName">Queue</label>
+            <input id="queueName" name="queueName" value="DEFAULT" />
+        </div>
+        <div class="form-field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="Low">Low</option>
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="idempotencyKey">Idempotency Key (optional)</label>
+            <input id="idempotencyKey" name="idempotencyKey" placeholder="ORDER-PAYMENT-91823" />
+        </div>
+        <div class="form-field">
+            <label for="maxAttempts">Max Attempts</label>
+            <input id="maxAttempts" name="maxAttempts" type="number" value="5" min="1" max="10" />
+        </div>
+        <div class="form-field">
+            <label for="payloadJson">Payload (JSON)</label>
+            <textarea id="payloadJson" name="payloadJson" rows="4">{}</textarea>
+        </div>
+        <button class="physical-button physical-button--success" type="submit">[ RUN JOB ]</button>
+    </form>
+</div>

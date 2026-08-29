@@ -1,0 +1,72 @@
+# Pulse - full local stack.
+#
+#   docker compose up --build
+#
+# Then open http://localhost:8080 and sign in with the seeded
+# administrator account: admin@pulse.local / ChangeMe123!
+#
+# Services:
+#   pulse       - the single ASP.NET Core modular monolith (web UI + API + in-process workers)
+#   sqlserver   - the one relational database for the whole application
+#   rabbitmq    - job distribution, with the management UI on :15672
+#   redis       - distributed locking, idempotency keys, heartbeat cache
+
+services:
+  pulse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Pulse__UseSqlServer=true
+      - ConnectionStrings__SqlServer=Server=sqlserver,1433;Database=PulseDb;User Id=sa;Password=Your_password123!;TrustServerCertificate=True;
+      - ConnectionStrings__Redis=redis:6379
+      - RabbitMq__HostName=rabbitmq
+      - RabbitMq__UserName=pulse
+      - RabbitMq__Password=pulse_password
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Your_password123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - pulse-sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Your_password123!' -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    environment:
+      - RABBITMQ_DEFAULT_USER=pulse
+      - RABBITMQ_DEFAULT_PASS=pulse_password
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pulse-sqlserver-data:

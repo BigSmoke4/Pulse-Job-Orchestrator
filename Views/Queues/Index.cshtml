@@ -1,0 +1,42 @@
+@using Pulse.Modules.QueueManagement.Application
+@model List<QueueStats>
+@{ ViewData["Title"] = "Queues"; }
+
+<div class="control-group" style="margin-bottom:16px;">
+    <form method="post" action="/Queues/Create" class="control-group">
+        @Html.AntiForgeryToken()
+        <input name="name" placeholder="QUEUE_NAME" required />
+        <input name="priority" type="number" value="1" style="width:70px;" />
+        <input name="description" placeholder="Description" />
+        <button class="physical-button physical-button--success" type="submit">[ + CREATE QUEUE ]</button>
+    </form>
+</div>
+
+<div class="grid-3">
+    @foreach (var q in Model)
+    {
+        <div class="panel">
+            <div class="card-title">@q.Name</div>
+            <div class="status-led @(q.Status == QueueStatus.Active ? "online" : "warning")" style="margin-bottom:10px;">
+                <span class="dot"></span><span>@(q.Status == QueueStatus.Active ? "ACTIVE" : "PAUSED")</span>
+            </div>
+            <dl class="attribute-list">
+                <div><dt>Pending</dt><dd>@q.Pending</dd></div>
+                <div><dt>Processing</dt><dd>@q.Processing</dd></div>
+                <div><dt>Failed</dt><dd>@q.Failed</dd></div>
+                <div><dt>Rate</dt><dd>@q.RatePerMinute/min</dd></div>
+            </dl>
+            <div class="control-group" style="margin-top:14px;">
+                @if (q.Status == QueueStatus.Active)
+                {
+                    <form method="post" action="/Queues/Pause?id=@q.Name">@Html.AntiForgeryToken()<button class="physical-button physical-button--small physical-button--amber" data-confirm-pause type="submit">[ PAUSE ]</button></form>
+                }
+                else
+                {
+                    <form method="post" action="/Queues/Resume?id=@q.Name">@Html.AntiForgeryToken()<button class="physical-button physical-button--small physical-button--success" type="submit">[ RESUME ]</button></form>
+                }
+            </div>
+        </div>
+    }
+</div>
+@section Scripts { <script src="~/js/queues.js"></script> }
