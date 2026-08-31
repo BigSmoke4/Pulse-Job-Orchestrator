@@ -283,3 +283,9 @@ log.
 - A real time-series store (e.g. Prometheus) behind the monitoring
   charts instead of computing P95/avg from the last 200 completed jobs
   on read.
+
+## License
+
+Pulse is open-source software licensed under the MIT License.
+
+Copyright © 2026 Ahanaf Mokammel.
